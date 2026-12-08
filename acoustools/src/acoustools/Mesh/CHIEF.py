@@ -76,9 +76,9 @@ def get_CHIEF_points(scatterer:Mesh, P=30, method:Literal['random', 'uniform', '
     return internal_points
 
 
-def get_tetra_centroids(scatterer:Mesh, side=0.02) -> Tensor:
+def get_tetra_centroids(scatterer:Mesh, side=0.02, nmax=300000, seed=0) -> Tensor:
 
-    tetra = scatterer.tetralize(side=side)
+    tetra = scatterer.tetralize(side=side, nmax=nmax, seed=seed)
     
     cell_centres = tetra.cell_centers()
     

@@ -45,10 +45,16 @@ def propagate(activations: Tensor, points: Tensor,board: Tensor|None=None, A:Ten
             A = forward_model_batched(points,board, p_ref=p_ref,norms=norms,k=k, transducer_radius=transducer_radius).to(device)
         else:
             A = forward_model(points,board, p_ref=p_ref,norms=norms,k=k, transducer_radius=transducer_radius).to(device)
-    prop = A@activations
+    prop = A@activations 
     if batch:
         prop = torch.squeeze(prop, 2)
     return prop
+
+def propagate_real(activations: Tensor, points: Tensor,board: Tensor|None=None, A:Tensor|None=None, p_ref=c.P_ref, norms:Tensor=None,k=c.k, transducer_radius=c.radius) -> Tensor:
+    
+    return propagate(activations=activations, points=points, board=board, A=A, p_ref=p_ref, norms=norms,k=k, transducer_radius=transducer_radius).real
+
+
 
 def propagate_abs(activations: Tensor, points: Tensor,board:Tensor|None=None, A:Tensor|None=None, A_function:FunctionType=None, A_function_args:dict={}, p_ref=c.P_ref, norms:Tensor=None,k=c.k, transducer_radius=c.radius) -> Tensor:
     '''
